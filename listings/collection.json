@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "collection-header": {
+      "type": "collection-header",
+      "settings": {}
+    },
+    "filters": {
+      "type": "collection-filters",
+      "settings": {}
+    },
+    "product-grid": {
+      "type": "product-grid",
+      "settings": {
+        "layout": "grid",
+        "items_per_page": 12
+      }
+    },
+    "pagination": {
+      "type": "pagination",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "collection-header",
+    "filters",
+    "product-grid",
+    "pagination",
+    "newsletter",
+    "footer"
+  ]
+}

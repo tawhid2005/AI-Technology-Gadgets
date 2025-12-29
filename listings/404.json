@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "404-content": {
+      "type": "404-content",
+      "settings": {
+        "title": "Page Not Found",
+        "message": "The page you're looking for doesn't exist.",
+        "button_text": "Go Home",
+        "button_link": "/"
+      }
+    },
+    "search-bar": {
+      "type": "search-bar",
+      "settings": {
+        "placeholder": "Search for products..."
+      }
+    },
+    "featured-products": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "featured-products",
+        "title": "Popular Products"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "404-content",
+    "search-bar",
+    "featured-products",
+    "footer"
+  ]
+}

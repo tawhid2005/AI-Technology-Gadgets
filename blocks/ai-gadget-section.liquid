@@ -1,0 +1,55 @@
+{% comment %}AI Gadget Section Block - Section wrapper{% endcomment %}
+<section class="ai-gadget-section {{ block.settings.class }}"
+        style="{% if block.settings.padding %}padding: {{ block.settings.padding }};{% endif %}
+               {% if block.settings.margin %}margin: {{ block.settings.margin }};{% endif %}
+               {% if block.settings.background_color %}background-color: {{ block.settings.background_color }};{% endif %}
+               {% if block.settings.border %}border: {{ block.settings.border }};{% endif %}">
+  {% for nested_block in block.blocks %}
+    {% render block nested_block %}
+  {% endfor %}
+</section>
+
+{% schema %}
+{
+  "name": "AI Gadget Section",
+  "tag": "section",
+  "class": "ai-gadget-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Custom CSS Class"
+    },
+    {
+      "type": "text",
+      "id": "padding",
+      "label": "Padding",
+      "placeholder": "2rem 0"
+    },
+    {
+      "type": "text",
+      "id": "margin",
+      "label": "Margin",
+      "placeholder": "0"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "text",
+      "id": "border",
+      "label": "Border"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ai-gadget-row"
+    },
+    {
+      "type": "ai-gadget-nested-block"
+    }
+  ]
+}
+{% endschema %}

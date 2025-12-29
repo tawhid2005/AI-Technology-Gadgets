@@ -1,0 +1,76 @@
+{% comment %}AI Gadget Card Block - Content card{% endcomment %}
+<div class="ai-gadget-card {{ block.settings.class }}"
+     style="{% if block.settings.padding %}padding: {{ block.settings.padding }};{% endif %}
+            {% if block.settings.margin %}margin: {{ block.settings.margin }};{% endif %}
+            {% if block.settings.background_color %}background-color: {{ block.settings.background_color }};{% endif %}
+            {% if block.settings.border %}border: {{ block.settings.border }};{% endif %}
+            {% if block.settings.border_radius %}border-radius: {{ block.settings.border_radius }};{% endif %}
+            {% if block.settings.box_shadow %}box-shadow: {{ block.settings.box_shadow }};{% endif %}">
+  {% for nested_block in block.blocks %}
+    {% render block nested_block %}
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "AI Gadget Card",
+  "tag": "div",
+  "class": "ai-gadget-card",
+  "settings": [
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Custom CSS Class"
+    },
+    {
+      "type": "text",
+      "id": "padding",
+      "label": "Padding",
+      "placeholder": "1rem"
+    },
+    {
+      "type": "text",
+      "id": "margin",
+      "label": "Margin",
+      "placeholder": "0.5rem"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "text",
+      "id": "border",
+      "label": "Border",
+      "placeholder": "1px solid #ddd"
+    },
+    {
+      "type": "text",
+      "id": "border_radius",
+      "label": "Border Radius",
+      "placeholder": "4px"
+    },
+    {
+      "type": "text",
+      "id": "box_shadow",
+      "label": "Box Shadow",
+      "placeholder": "0 2px 4px rgba(0,0,0,0.1)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ai-gadget-media"
+    },
+    {
+      "type": "ai-gadget-button"
+    },
+    {
+      "type": "ai-gadget-icon"
+    },
+    {
+      "type": "ai-gadget-nested-block"
+    }
+  ]
+}
+{% endschema %}

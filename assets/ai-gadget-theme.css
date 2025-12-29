@@ -1,0 +1,176 @@
+/* AI Gadget Consolidated Theme Styles */
+/* Integrates all styling with ai-gadget- naming convention, responsive design, accessibility, and settings compatibility */
+
+/* Import base theme styles */
+@import url('theme.css');
+
+/* Additional AI Gadget specific styles */
+
+/* AI Chatbot Styles */
+.ai-gadget-ai-chatbot {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.ai-gadget-ai-chatbot-toggle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--ai-gadget-primary-color);
+  border: none;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all var(--ai-gadget-transition-duration) ease;
+}
+
+.ai-gadget-ai-chatbot-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.ai-gadget-ai-chatbot-window {
+  display: none;
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 350px;
+  height: 500px;
+  background: var(--ai-gadget-background-color);
+  border: 1px solid var(--ai-gadget-border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.ai-gadget-ai-chatbot-messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  border-bottom: 1px solid var(--ai-gadget-border-color);
+}
+
+.ai-gadget-ai-chatbot-message {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+.ai-gadget-ai-chatbot-message--user {
+  background: var(--ai-gadget-primary-color);
+  color: white;
+  margin-left: 2rem;
+}
+
+.ai-gadget-ai-chatbot-message--ai {
+  background: var(--ai-gadget-secondary-color);
+  color: white;
+  margin-right: 2rem;
+}
+
+.ai-gadget-ai-chatbot-input {
+  width: calc(100% - 60px);
+  padding: 0.5rem;
+  border: 1px solid var(--ai-gadget-border-color);
+  border-radius: 4px;
+  margin: 0.5rem;
+}
+
+.ai-gadget-ai-chatbot-send {
+  width: 40px;
+  height: 40px;
+  background: var(--ai-gadget-primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 0.5rem;
+}
+
+/* AI Auto Description Styles */
+.ai-gadget-ai-auto-description {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--ai-gadget-border-color);
+  border-radius: 8px;
+  background: var(--ai-gadget-background-color);
+}
+
+#ai-gadget-ai-description-content {
+  font-style: italic;
+  color: var(--ai-gadget-text-color);
+}
+
+/* AI Search Suggestions */
+.ai-gadget-ai-search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--ai-gadget-background-color);
+  border: 1px solid var(--ai-gadget-border-color);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.ai-gadget-ai-search-suggestion-item {
+  padding: 0.5rem;
+  cursor: pointer;
+  border-bottom: 1px solid var(--ai-gadget-border-color);
+  transition: background var(--ai-gadget-transition-duration) ease;
+}
+
+.ai-gadget-ai-search-suggestion-item:hover,
+.ai-gadget-ai-search-suggestion-item.active {
+  background: var(--ai-gadget-primary-color);
+  color: white;
+}
+
+.ai-gadget-ai-search-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+/* Responsive adjustments for AI components */
+@media (max-width: var(--ai-gadget-mobile-breakpoint)) {
+  .ai-gadget-ai-chatbot-window {
+    width: calc(100vw - 40px);
+    height: calc(100vh - 120px);
+    bottom: 80px;
+    right: 20px;
+  }
+
+  .ai-gadget-ai-search-suggestions {
+    max-height: 150px;
+  }
+}
+
+/* Critical CSS for above the fold content */
+.ai-gadget-critical-css body {
+  font-family: var(--ai-gadget-font-family-body);
+}
+
+/* Animation classes for dynamic effects */
+.ai-gadget-glow {
+  animation: ai-gadget-glow-pulse 2s infinite;
+}
+
+.ai-gadget-matrix {
+  animation: ai-gadget-matrix-flow 10s infinite linear;
+}
+
+.ai-gadget-neural {
+  animation: ai-gadget-neural-blink 1s infinite;
+}
+
+.ai-gadget-quantum {
+  animation: ai-gadget-quantum-shift 3s infinite;
+}

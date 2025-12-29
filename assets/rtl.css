@@ -1,0 +1,63 @@
+/* RTL Overrides for AI Technology Gadgets Theme */
+
+/* Mirror header layout */
+[dir="rtl"] .aitg-header__container {
+  flex-direction: row-reverse;
+}
+
+/* Reverse navigation order */
+[dir="rtl"] .aitg-nav-list {
+  flex-direction: row-reverse;
+}
+
+/* Reverse search form */
+[dir="rtl"] .aitg-search-form {
+  flex-direction: row-reverse;
+}
+
+/* Adjust search button */
+[dir="rtl"] .aitg-search-input {
+  border-radius: 0 4px 4px 0;
+}
+
+[dir="rtl"] .aitg-search-button {
+  border-radius: 4px 0 0 4px;
+}
+
+/* Cart count position uses logical inset-inline-end from theme.css */
+
+/* Reverse footer content */
+[dir="rtl"] .aitg-footer__content {
+  flex-direction: row-reverse;
+}
+
+/* Social links margin uses logical margin-inline-end from theme.css */
+
+/* Text alignment uses logical 'start' from theme.css */
+
+/* Button alignment */
+[dir="rtl"] .aitg-btn {
+  text-align: center; /* or right if needed */
+}
+
+/* Product grid/cards */
+[dir="rtl"] .aitg-products-grid,
+[dir="rtl"] .aitg-products-carousel {
+  direction: rtl;
+}
+
+/* Flip directional icons if any */
+[dir="rtl"] .aitg-icon-arrow,
+[dir="rtl"] .slick-prev,
+[dir="rtl"] .slick-next {
+  transform: scaleX(-1);
+}
+
+/* Flip directional icons in RTL */
+[dir="rtl"] .ai-gadget-icon use[href*="#icon-arrow-left"],
+[dir="rtl"] .ai-gadget-icon use[href*="#icon-arrow-right"],
+[dir="rtl"] .ai-gadget-icon use[href*="#icon-back"] {
+  transform: scaleX(-1);
+}
+
+/* Additional overrides as needed */

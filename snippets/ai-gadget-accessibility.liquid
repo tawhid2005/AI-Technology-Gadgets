@@ -1,0 +1,104 @@
+<!--
+  AI Gadget Accessibility Helpers Snippet
+  Provides ARIA labels, focus management, and screen reader support
+-->
+{% comment %}Accessibility Styles{% endcomment %}
+<style>
+  /* Focus indicators */
+  .ai-gadget-btn:focus,
+  .ai-gadget-nav-link:focus,
+  .ai-gadget-cart-link:focus {
+    outline: 2px solid #007acc;
+    outline-offset: 2px;
+  }
+
+  /* Skip links */
+  .ai-gadget-skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    z-index: 100;
+    text-decoration: none;
+  }
+  .ai-gadget-skip-link:focus {
+    top: 6px;
+  }
+
+  /* High contrast mode */
+  @media (prefers-contrast: high) {
+    .ai-gadget-btn {
+      border: 2px solid;
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+{% comment %}Accessibility JavaScript{% endcomment %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Skip to main content
+    const skipLink = document.createElement('a');
+    skipLink.href = '#main-content';
+    skipLink.className = 'ai-gadget-skip-link';
+    skipLink.textContent = 'Skip to main content';
+    document.body.insertBefore(skipLink, document.body.firstChild);
+
+    // Keyboard navigation for mobile menu
+    const mobileToggle = document.querySelector('.ai-gadget-header__mobile-toggle');
+    if (mobileToggle) {
+      mobileToggle.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.click();
+        }
+      });
+    }
+
+    // ARIA live regions for dynamic content
+    const cartCount = document.querySelector('.ai-gadget-cart-count');
+    if (cartCount) {
+      cartCount.setAttribute('aria-live', 'polite');
+      cartCount.setAttribute('aria-label', 'Items in cart');
+    }
+
+    // Focus management for modals (if any)
+    const focusableElements = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    const modals = document.querySelectorAll('.ai-gadget-modal');
+    modals.forEach(modal => {
+      modal.addEventListener('show', function() {
+        const focusableContent = modal.querySelectorAll(focusableElements);
+        const firstFocusableElement = focusableContent[0];
+        const lastFocusableElement = focusableContent[focusableContent.length - 1];
+
+        modal.addEventListener('keydown', function(e) {
+          if (e.key === 'Tab') {
+            if (e.shiftKey) {
+              if (document.activeElement === firstFocusableElement) {
+                lastFocusableElement.focus();
+                e.preventDefault();
+              }
+            } else {
+              if (document.activeElement === lastFocusableElement) {
+                firstFocusableElement.focus();
+                e.preventDefault();
+              }
+            }
+          }
+        });
+      });
+    });
+  });
+</script>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+{% assign is_rtl = false %}
+{% assign api_key = settings.openai_api_key %}
+{% if settings.ai_provider == 'gemini' %}
+{% assign api_key = settings.gemini_api_key %}
+{% endif %}
+{% if shop.locale.iso_code contains 'ar' or shop.locale.iso_code contains 'he' or shop.locale.iso_code contains 'fa' or shop.locale.iso_code contains 'ur' %}
+  {% assign is_rtl = true %}
+{% endif %}
+<html lang="{{ shop.locale }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+<head>
+  <!-- Essential Shopify header content including scripts and tracking -->
+  {{ content_for_header }}
+
+  <!-- Basic meta tags for character encoding and responsive design -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO title and description -->
+  <title>{{ page_title }}</title>
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  <!-- Open Graph meta tags for social media sharing -->
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ page_description | escape }}">
+  <meta property="og:image" content="{{ 'social-share.jpg' | asset_url }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:type" content="website">
+
+  <!-- Preload critical assets for performance -->
+  <link rel="preload" href="{{ 'theme.css' | asset_url }}" as="style">
+  <link rel="preload" href="{{ 'theme.js' | asset_url }}" as="script">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{{ 'favicon.ico' | asset_url }}">
+
+  {% if settings.enable_dark_mode %}
+  <script>
+    (function() {
+      const defaultTheme = '{{ settings.dark_mode_default }}' === 'true' ? 'dark' : 'light';
+      const theme = localStorage.getItem('theme') || defaultTheme;
+      if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  {% endif %}
+
+  <!-- Main stylesheet -->
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+
+  {% if is_rtl %}
+    <!-- RTL overrides -->
+    {{ 'rtl.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  <!-- Inline critical CSS for above-the-fold content (to be defined in assets) -->
+  {% if is_rtl %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  {% else %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  {% endif %}
+
+  <style>
+    /* Critical CSS inline for fast initial render */
+    body { margin: 0; font-family: {% if is_rtl %}Cairo{% else %}'Roboto Mono'{% endif %}, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    /* Add more critical styles here as needed */
+  </style>
+</head>
+<body class="ai-gadget-theme{% if is_rtl %} rtl{% endif %}">
+  <!-- Main page content -->
+  {{ content_for_layout }}
+
+  <!-- AI Chatbot -->
+  {% if settings.enable_ai_chatbot %}
+  <div id="ai-gadget-ai-chatbot" class="ai-gadget-ai-chatbot-floating" data-product-id="{% if product %}{{ product.id }}{% endif %}" data-proxy-url="{{ settings.ai_app_proxy_url }}" data-provider="{{ settings.ai_provider }}">
+    <button id="ai-gadget-ai-chatbot-toggle" class="ai-gadget-ai-chatbot-toggle" aria-label="Open AI Chatbot">
+      <svg class="ai-gadget-ai-chatbot-icon">
+        <use xlink:href="#icon-chat"></use>
+      </svg>
+    </button>
+    <div id="ai-gadget-ai-chatbot-window" class="ai-gadget-ai-chatbot-window" style="display: none;">
+      <div class="ai-gadget-ai-chatbot-header">
+        <h3>AI Assistant</h3>
+        <button id="ai-gadget-ai-chatbot-close" class="ai-gadget-ai-chatbot-close">&times;</button>
+      </div>
+      <div id="ai-gadget-ai-chatbot-messages" class="ai-gadget-ai-chatbot-messages"></div>
+      <div class="ai-gadget-ai-chatbot-input">
+        <input type="text" id="ai-gadget-ai-chatbot-input" placeholder="Ask about product specs..." />
+        <button id="ai-gadget-ai-chatbot-send">Send</button>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Admin bar and other admin-specific content -->
+  {% comment %}{{ content_for_admin }}{% endcomment %}
+
+  <!-- Main JavaScript file loaded at end for better performance -->
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  <script src="{{ 'ai-logic.js' | asset_url }}" defer></script>
+
+  <!-- Lazy load non-critical scripts if any -->
+  <!-- Example: <script src="{{ 'lazy-script.js' | asset_url }}" defer></script> -->
+</body>
+</html>

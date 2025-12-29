@@ -1,0 +1,55 @@
+{# Grid Section - Opts-in to global theme blocks #}
+<section class="grid-section {{ section.settings.class }}"
+        style="{% if section.settings.background_color %}background-color: {{ section.settings.background_color }};{% endif %}
+               {% if section.settings.padding %}padding: {{ section.settings.padding }};{% endif %}">
+  {% if section.settings.title %}
+    <h2 class="grid-section__title">{{ section.settings.title }}</h2>
+  {% endif %}
+  <div class="grid-section__content {{ section.settings.grid_class }}">
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Grid",
+  "tag": "section",
+  "class": "grid-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Custom CSS Class"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "text",
+      "id": "padding",
+      "label": "Padding",
+      "default": "2rem 0"
+    },
+    {
+      "type": "select",
+      "id": "grid_class",
+      "label": "Grid Layout",
+      "options": [
+        {"value": "grid-1", "label": "1 Column"},
+        {"value": "grid-2", "label": "2 Columns"},
+        {"value": "grid-3", "label": "3 Columns"},
+        {"value": "grid-4", "label": "4 Columns"}
+      ],
+      "default": "grid-3"
+    }
+  ],
+  "blocks": []
+}
+{% endschema %}

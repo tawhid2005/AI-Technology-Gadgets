@@ -1,0 +1,498 @@
+[
+  {
+    "name": "typography",
+    "label": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "heading_font_family",
+        "label": "Heading Font Family",
+        "options": [
+          { "value": "Inter", "label": "Inter (Tech-focused sans-serif)" },
+          { "value": "Roboto", "label": "Roboto (Modern and readable)" },
+          { "value": "Montserrat", "label": "Montserrat (Clean and geometric)" },
+          { "value": "JetBrains Mono", "label": "JetBrains Mono (Monospace for code/tech)" },
+          { "value": "Source Code Pro", "label": "Source Code Pro (Monospace for tech specs)" },
+          { "value": "Fira Code", "label": "Fira Code (Programmer font)" },
+          { "value": "Poppins", "label": "Poppins (Friendly tech font)" },
+          { "value": "Nunito", "label": "Nunito (Rounded sans-serif for tech)" }
+        ],
+        "default": "Inter"
+      },
+      {
+        "type": "select",
+        "id": "body_font_family",
+        "label": "Body Font Family",
+        "options": [
+          { "value": "Inter", "label": "Inter (Tech-focused sans-serif)" },
+          { "value": "Roboto", "label": "Roboto (Modern and readable)" },
+          { "value": "Open Sans", "label": "Open Sans (Humanist sans-serif)" },
+          { "value": "Lato", "label": "Lato (Humanist tech font)" },
+          { "value": "Poppins", "label": "Poppins (Friendly tech font)" },
+          { "value": "Nunito", "label": "Nunito (Rounded sans-serif for tech)" }
+        ],
+        "default": "Inter"
+      },
+      {
+        "type": "text",
+        "id": "heading_fallback",
+        "label": "Heading Font Fallback",
+        "default": "sans-serif"
+      },
+      {
+        "type": "text",
+        "id": "body_fallback",
+        "label": "Body Font Fallback",
+        "default": "sans-serif"
+      },
+      {
+        "type": "select",
+        "id": "heading_weight",
+        "label": "Heading Font Weight",
+        "options": [
+          { "value": "300", "label": "Light" },
+          { "value": "400", "label": "Regular" },
+          { "value": "500", "label": "Medium" },
+          { "value": "600", "label": "Semi Bold" },
+          { "value": "700", "label": "Bold" }
+        ],
+        "default": "600"
+      },
+      {
+        "type": "select",
+        "id": "body_weight",
+        "label": "Body Font Weight",
+        "options": [
+          { "value": "300", "label": "Light" },
+          { "value": "400", "label": "Regular" },
+          { "value": "500", "label": "Medium" },
+          { "value": "600", "label": "Semi Bold" },
+          { "value": "700", "label": "Bold" }
+        ],
+        "default": "400"
+      },
+      {
+        "type": "select",
+        "id": "font_pairing",
+        "label": "Font Pairing Suggestion",
+        "options": [
+          { "value": "sans_pair", "label": "Sans-Serif Pair (Inter + Roboto)" },
+          { "value": "tech_pair", "label": "Tech Pair (JetBrains Mono + Inter)" },
+          { "value": "modern_pair", "label": "Modern Pair (Poppins + Nunito)" },
+          { "value": "custom", "label": "Custom" }
+        ],
+        "default": "sans_pair"
+      },
+      {
+        "type": "range",
+        "id": "base_font_size",
+        "label": "Base Font Size (px)",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "line_height",
+        "label": "Line Height",
+        "min": 1.2,
+        "max": 1.8,
+        "step": 0.1,
+        "default": 1.5
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_accessible_typography",
+        "label": "Enable Accessible Typography",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "colors",
+    "label": "Colors",
+    "settings": [
+      {
+        "type": "select",
+        "id": "color_scheme",
+        "label": "Color Scheme",
+        "options": [
+          { "value": "high_contrast_dark", "label": "High Contrast Dark (Tech Elite)" },
+          { "value": "high_contrast_light", "label": "High Contrast Light (Modern Gadgets)" },
+          { "value": "neon_cyber", "label": "Neon Cyber (AI Futuristic)" },
+          { "value": "minimal_mono", "label": "Minimal Monochrome (Clean Tech)" },
+          { "value": "ai_neural", "label": "AI Neural Network" },
+          { "value": "cyber_matrix", "label": "Cyber Matrix" },
+          { "value": "quantum_dark", "label": "Quantum Dark" },
+          { "value": "custom", "label": "Custom" }
+        ],
+        "default": "high_contrast_dark"
+      },
+      {
+        "type": "color",
+        "id": "primary_color",
+        "label": "Primary Color",
+        "default": "#00d4aa"
+      },
+      {
+        "type": "color",
+        "id": "secondary_color",
+        "label": "Secondary Color",
+        "default": "#ff6b6b"
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "Accent Color",
+        "default": "#4ecdc4"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "link_color",
+        "label": "Link Color",
+        "default": "#00d4aa"
+      },
+      {
+        "type": "color",
+        "id": "border_color",
+        "label": "Border Color",
+        "default": "#333333"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_dark_mode",
+        "label": "Enable Dark Mode Toggle",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "dark_mode_default",
+        "label": "Default to Dark Mode",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "layout",
+    "label": "Layout",
+    "settings": [
+      {
+        "type": "select",
+        "id": "grid_system",
+        "label": "Grid System",
+        "options": [
+          { "value": "12-column", "label": "12-Column Responsive" },
+          { "value": "custom", "label": "Custom" }
+        ],
+        "default": "12-column"
+      },
+      {
+        "type": "range",
+        "id": "container_width",
+        "label": "Container Max Width (px)",
+        "min": 960,
+        "max": 1920,
+        "step": 10,
+        "default": 1200
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_sticky_header",
+        "label": "Enable Sticky Header",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_custom_breakpoints",
+        "label": "Enable Custom Breakpoints",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "mobile_breakpoint",
+        "label": "Mobile Breakpoint (px)",
+        "min": 320,
+        "max": 480,
+        "step": 10,
+        "default": 480
+      },
+      {
+        "type": "range",
+        "id": "tablet_breakpoint",
+        "label": "Tablet Breakpoint (px)",
+        "min": 481,
+        "max": 768,
+        "step": 10,
+        "default": 768
+      },
+      {
+        "type": "range",
+        "id": "desktop_breakpoint",
+        "label": "Desktop Breakpoint (px)",
+        "min": 769,
+        "max": 1200,
+        "step": 10,
+        "default": 1024
+      },
+      {
+        "type": "range",
+        "id": "large_breakpoint",
+        "label": "Large Screen Breakpoint (px)",
+        "min": 1201,
+        "max": 1920,
+        "step": 10,
+        "default": 1440
+      }
+    ]
+  },
+  {
+    "name": "branding",
+    "label": "Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "text",
+        "id": "site_title",
+        "label": "Site Title",
+        "default": "AI Gadgets Store"
+      }
+    ]
+  },
+  {
+    "name": "social",
+    "label": "Social Media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "facebook_url",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "twitter_url",
+        "label": "Twitter URL"
+      },
+      {
+        "type": "text",
+        "id": "instagram_url",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "linkedin_url",
+        "label": "LinkedIn URL"
+      }
+    ]
+  },
+  {
+    "name": "performance",
+    "label": "Performance",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_image_lazy_loading",
+        "label": "Enable Image Lazy Loading",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_image_optimization",
+        "label": "Enable Image Optimization",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_critical_css",
+        "label": "Enable Critical CSS Inlining",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "ai_gadgets",
+    "label": "AI Gadgets Theme Features",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_glowing_effects",
+        "label": "Enable Glowing Effects",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_dynamic_backgrounds",
+        "label": "Enable Dynamic Backgrounds",
+        "default": false
+      },
+      {
+        "type": "color",
+        "id": "glow_color",
+        "label": "Glow Color",
+        "default": "#00d4aa"
+      },
+      {
+        "type": "range",
+        "id": "animation_speed",
+        "label": "Animation Speed (ms)",
+        "min": 200,
+        "max": 2000,
+        "step": 100,
+        "default": 500
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_transitions",
+        "label": "Enable Smooth Transitions",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "transition_duration",
+        "label": "Transition Duration (ms)",
+        "min": 200,
+        "max": 1000,
+        "step": 50,
+        "default": 300
+      },
+      {
+        "type": "select",
+        "id": "ai_animation_type",
+        "label": "AI Animation Theme",
+        "options": [
+          { "value": "none", "label": "None" },
+          { "value": "glow_pulse", "label": "Glow Pulse" },
+          { "value": "matrix_flow", "label": "Matrix Flow" },
+          { "value": "neural_blink", "label": "Neural Blink" },
+          { "value": "quantum_shift", "label": "Quantum Shift" }
+        ],
+        "default": "glow_pulse"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_ai_themed_animations",
+        "label": "Enable AI-Themed Animations",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "accessibility",
+    "label": "Accessibility",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_high_contrast_mode",
+        "label": "Enable High Contrast Mode",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_focus_indicators",
+        "label": "Enable Focus Indicators",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_screen_reader_support",
+        "label": "Enable Screen Reader Support",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_reduced_motion",
+        "label": "Enable Reduced Motion",
+        "default": false
+      },
+      {
+        "type": "range",
+        "id": "focus_indicator_width",
+        "label": "Focus Indicator Width (px)",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "color",
+        "id": "focus_indicator_color",
+        "label": "Focus Indicator Color",
+        "default": "#00d4aa"
+      }
+    ]
+  },
+  {
+    "name": "ai_api",
+    "label": "AI API Configuration",
+    "settings": [
+      {
+        "type": "select",
+        "id": "ai_provider",
+        "label": "AI Provider",
+        "options": [
+          { "value": "openai", "label": "OpenAI" },
+          { "value": "gemini", "label": "Google Gemini" }
+        ],
+        "default": "openai"
+      },
+      {
+        "type": "text",
+        "id": "openai_api_key",
+        "label": "OpenAI API Key",
+        "info": "Enter your OpenAI API key. Keep this secure and do not share."
+      },
+      {
+        "type": "text",
+        "id": "gemini_api_key",
+        "label": "Gemini API Key",
+        "info": "Enter your Google Gemini API key. Keep this secure and do not share."
+      },
+      {
+        "type": "text",
+        "id": "ai_app_proxy_url",
+        "label": "AI App Proxy URL",
+        "default": "/apps/ai-companion",
+        "info": "The URL for the Shopify app proxy to handle AI requests securely."
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_ai_smart_search",
+        "label": "Enable AI Smart Search",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_ai_auto_description",
+        "label": "Enable AI Auto-Description",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_ai_chatbot",
+        "label": "Enable AI Chatbot UI",
+        "default": true
+      }
+    ]
+  }
+]

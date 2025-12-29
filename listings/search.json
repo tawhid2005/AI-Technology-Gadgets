@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "search-header": {
+      "type": "search-header",
+      "settings": {}
+    },
+    "filters": {
+      "type": "search-filters",
+      "settings": {}
+    },
+    "search-results": {
+      "type": "search-results",
+      "settings": {
+        "layout": "grid",
+        "items_per_page": 12
+      }
+    },
+    "pagination": {
+      "type": "pagination",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "search-header",
+    "filters",
+    "search-results",
+    "pagination",
+    "newsletter",
+    "footer"
+  ]
+}

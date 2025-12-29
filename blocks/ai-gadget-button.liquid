@@ -1,0 +1,82 @@
+<!--
+  Reusable button component for consistent styling and behavior
+  Parameters: button_text, button_link, button_style, button_size, button_icon
+-->
+{% assign button_text = block.settings.button_text | default: 'Button' %}
+{% assign button_link = block.settings.button_link | default: '#' %}
+{% assign button_style = block.settings.button_style | default: 'primary' %}
+{% assign button_size = block.settings.button_size | default: 'medium' %}
+
+{% if button_link != '#' %}
+  <a href="{{ button_link }}" class="ai-gadget-btn ai-gadget-btn--{{ button_style }} ai-gadget-btn--{{ button_size }}" {% if block.settings.button_external %} target="_blank" rel="noopener" {% endif %}>
+    {% if block.settings.button_icon %}
+      <svg class="ai-gadget-btn__icon">
+        <use xlink:href="#{{ block.settings.button_icon }}"></use>
+      </svg>
+    {% endif %}
+    {{ button_text }}
+  </a>
+{% else %}
+  <button type="button" class="ai-gadget-btn ai-gadget-btn--{{ button_style }} ai-gadget-btn--{{ button_size }}">
+    {% if block.settings.button_icon %}
+      <svg class="ai-gadget-btn__icon">
+        <use xlink:href="#{{ block.settings.button_icon }}"></use>
+      </svg>
+    {% endif %}
+    {{ button_text }}
+  </button>
+{% endif %}
+
+{% schema %}
+{
+  "name": "AI Gadget Button",
+  "tag": "div",
+  "class": "ai-gadget-button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Button"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_external",
+      "label": "Open in new tab"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button Style",
+      "options": [
+        {"value": "primary", "label": "Primary"},
+        {"value": "secondary", "label": "Secondary"},
+        {"value": "outline", "label": "Outline"}
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "select",
+      "id": "button_size",
+      "label": "Button Size",
+      "options": [
+        {"value": "small", "label": "Small"},
+        {"value": "medium", "label": "Medium"},
+        {"value": "large", "label": "Large"}
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "id": "button_icon",
+      "label": "Icon Name",
+      "info": "Name of the icon from the SVG sprite"
+    }
+  ]
+}
+{% endschema %}

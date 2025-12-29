@@ -1,0 +1,91 @@
+<!-- AI Gadget AI App Block for Theme App Extension -->
+<!-- This block provides AI functionalities: Chatbot, Auto-Description -->
+
+<!-- BYOAK Settings: API keys are configured in theme settings -->
+
+<!-- AI Predictive Search: Included in search template -->
+<!-- Smart Chatbot Integration -->
+{% if block.settings.enable_chatbot %}
+<div id="ai-gadget-ai-chatbot" class="ai-gadget-ai-chatbot-floating" data-product-id="{% if product %}{{ product.id }}{% endif %}" data-proxy-url="/apps/ai-proxy" data-provider="{{ block.settings.ai_provider }}">
+  <button id="ai-gadget-ai-chatbot-toggle" class="ai-gadget-ai-chatbot-toggle" aria-label="Open AI Chatbot">
+    <svg class="ai-gadget-ai-chatbot-icon">
+      <use xlink:href="#icon-chat"></use>
+    </svg>
+  </button>
+  <div id="ai-gadget-ai-chatbot-window" class="ai-gadget-ai-chatbot-window" style="display: none;">
+    <div class="ai-gadget-ai-chatbot-header">
+      <h3>AI Assistant</h3>
+      <button id="ai-gadget-ai-chatbot-close" class="ai-gadget-ai-chatbot-close">&times;</button>
+    </div>
+    <div id="ai-gadget-ai-chatbot-messages" class="ai-gadget-ai-chatbot-messages"></div>
+    <div class="ai-gadget-ai-chatbot-input">
+      <input type="text" id="ai-gadget-ai-chatbot-input" placeholder="Ask about product specs..." />
+      <button id="ai-gadget-ai-chatbot-send">Send</button>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- AI Auto-Description: Rendered on product pages -->
+{% if block.settings.enable_auto_description and template == 'product' %}
+<div class="ai-gadget-ai-auto-description" data-product-id="{{ product.id }}" data-tags="{{ product.tags | join: ',' | escape }}" data-proxy-url="/apps/ai-proxy" data-provider="{{ block.settings.ai_provider }}">
+  <h4>AI-Generated Highlights</h4>
+  <div id="ai-gadget-ai-description-content"></div>
+</div>
+{% endif %}
+
+<!-- Include the JavaScript -->
+<script src="{{ 'ai-logic.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "AI Gadget AI App Block",
+  "tag": "div",
+  "class": "ai-gadget-ai-app-block",
+  "settings": [
+    {
+      "type": "header",
+      "content": "AI Ecosystem Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_predictive_search",
+      "label": "Enable AI Predictive Search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_chatbot",
+      "label": "Enable Smart Chatbot",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_auto_description",
+      "label": "Enable AI Auto-Description",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "ai_provider",
+      "label": "AI Provider",
+      "options": [
+        {
+          "value": "OpenAI",
+          "label": "OpenAI"
+        },
+        {
+          "value": "Gemini",
+          "label": "Gemini"
+        }
+      ],
+      "default": "OpenAI"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Gadget AI App Block"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,108 @@
+<!--
+  Hero section for AI Technology Gadgets theme
+  Full-width banner with background image/video, headline, subtext, and CTA
+-->
+<section class="ai-gadget-hero" style="{% if section.settings.background_image %}background-image: url('{{ section.settings.background_image | image_url: size: 'master', format: 'webp' }}');{% endif %} {% if section.settings.background_color %}background-color: {{ section.settings.background_color }};{% endif %}">
+  <div class="ai-gadget-hero__container ai-gadget-container">
+    <div class="ai-gadget-hero__content">
+      {% if section.settings.headline %}
+        <h1 class="ai-gadget-hero__headline">{{ section.settings.headline }}</h1>
+      {% endif %}
+      {% if section.settings.subtext %}
+        <p class="ai-gadget-hero__subtext">{{ section.settings.subtext }}</p>
+      {% endif %}
+      {% if section.settings.show_cta %}
+        <div class="ai-gadget-hero__cta">
+          {% if section.settings.primary_cta_text %}
+            <a href="{{ section.settings.primary_cta_link }}" class="ai-gadget-btn ai-gadget-btn--primary">{{ section.settings.primary_cta_text }}</a>
+          {% endif %}
+          {% if section.settings.secondary_cta_text %}
+            <a href="{{ section.settings.secondary_cta_link }}" class="ai-gadget-btn ai-gadget-btn--secondary">{{ section.settings.secondary_cta_text }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    {% if section.settings.show_image and section.settings.hero_image %}
+      <div class="ai-gadget-hero__image">
+        <img src="{{ section.settings.hero_image | image_url: size: 'large', format: 'webp' }}" alt="{{ section.settings.hero_image.alt | default: 'AI Gadget Hero Image' }}" loading="eager" width="600" height="400">
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AI Gadget Hero",
+  "tag": "section",
+  "class": "section-ai-gadget-hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#f0f0f0"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Welcome to AI Technology Gadgets"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Discover the future of technology with our cutting-edge AI gadgets"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Show Call to Action",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_text",
+      "label": "Primary CTA Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_text",
+      "label": "Secondary CTA Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary CTA Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show Hero Image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Gadget Hero"
+    }
+  ]
+}
+{% endschema %}

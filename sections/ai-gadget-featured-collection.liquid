@@ -1,0 +1,111 @@
+<!--
+  Featured collection section with carousel display and optional filtering
+  Optimized for AI gadgets showcase
+-->
+<section class="ai-gadget-featured-collection">
+  <div class="ai-gadget-container">
+    {% if section.settings.title %}
+      <h2 class="ai-gadget-section-title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    {% assign collection = collections[section.settings.collection] %}
+    {% if collection %}
+      <div class="ai-gadget-collection-products" data-layout="{{ section.settings.layout }}">
+        {% if section.settings.layout == 'carousel' %}
+          <!-- Carousel layout with slick or similar -->
+          <div class="ai-gadget-products-carousel">
+            {% for product in collection.products limit: section.settings.products_to_show %}
+              <div class="ai-gadget-product-item">
+                <a href="{{ product.url }}">
+                  <img src="{{ product.featured_image | image_url: size: 'medium', format: 'webp' }}" alt="{{ product.title }}" loading="lazy" width="400" height="400">
+                  <h3>{{ product.title }}</h3>
+                  <p>{{ product.price | money }}</p>
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <!-- Grid layout -->
+          <div class="ai-gadget-products-grid">
+            {% for product in collection.products limit: section.settings.products_to_show %}
+              <div class="ai-gadget-product-card">
+                <a href="{{ product.url }}" class="ai-gadget-product-link">
+                  <div class="ai-gadget-product-image">
+                    <img src="{{ product.featured_image | image_url: size: 'medium', format: 'webp' }}" alt="{{ product.title }}" loading="lazy" width="400" height="400">
+                  </div>
+                  <div class="ai-gadget-product-info">
+                    <h3 class="ai-gadget-product-title">{{ product.title }}</h3>
+                    <p class="ai-gadget-product-price">{{ product.price | money }}</p>
+                  </div>
+                </a>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if section.settings.show_view_all %}
+          <div class="ai-gadget-view-all">
+            <a href="{{ collection.url }}" class="ai-gadget-btn">View All</a>
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "tag": "section",
+  "class": "section-ai-gadget-featured-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Featured Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "carousel", "label": "Carousel" }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to Show",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filter",
+      "label": "Show Filter",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All Button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Gadget Featured Collection"
+    }
+  ]
+}
+{% endschema %}

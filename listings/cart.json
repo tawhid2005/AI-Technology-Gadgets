@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "cart-header": {
+      "type": "cart-header",
+      "settings": {
+        "title": "Your Cart"
+      }
+    },
+    "cart-items": {
+      "type": "cart-items",
+      "settings": {}
+    },
+    "cart-totals": {
+      "type": "cart-totals",
+      "settings": {}
+    },
+    "cart-actions": {
+      "type": "cart-actions",
+      "settings": {}
+    },
+    "upsells": {
+      "type": "upsells",
+      "settings": {
+        "title": "Frequently Bought Together"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "cart-header",
+    "cart-items",
+    "cart-totals",
+    "cart-actions",
+    "upsells",
+    "footer"
+  ]
+}

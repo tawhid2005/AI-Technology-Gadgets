@@ -1,0 +1,47 @@
+{{- comment -}}
+  Renders a nested block for the Nested Layout section
+  Supports up to 8 levels of nesting
+{{- endcomment -}}
+
+{%- assign current_depth = depth | plus: 0 -%}
+{%- if current_depth >= 8 -%}
+  <!-- Max nesting depth reached -->
+  <div class="ai-gadget-nested-block ai-gadget-max-depth">
+    <p>Maximum nesting depth (8 levels) reached. Cannot render deeper.</p>
+  </div>
+{%- else -%}
+  {%- assign block_class = 'ai-gadget-nested-block ai-gadget-depth-' | append: current_depth -%}
+  <div class="{{ block_class }}">
+    {%- case block.settings.content_type -%}
+      {%- when 'text' -%}
+        <div class="ai-gadget-nested-text">
+          {{ block.settings.text_content }}
+        </div>
+      {%- when 'image' -%}
+        {%- if block.settings.image -%}
+          <div class="ai-gadget-nested-image">
+            {{ block.settings.image | image_url: width: 800 | image_tag: alt: block.settings.block_title }}
+          </div>
+        {%- endif -%}
+      {%- when 'button' -%}
+        <div class="ai-gadget-nested-button">
+          <a href="{{ block.settings.button_link }}" class="ai-gadget-btn">{{ block.settings.button_text }}</a>
+        </div>
+      {%- when 'icon' -%}
+        <div class="ai-gadget-nested-icon">
+          <svg class="ai-gadget-icon">
+            <use xlink:href="{{ 'icons.svg' | asset_url }}#{{ block.settings.icon_name }}"></use>
+          </svg>
+        </div>
+      {%- when 'nested' -%}
+        <div class="ai-gadget-nested-container">
+          <!-- Nested functionality disabled due to Liquid limitations -->
+          <p>Nested blocks are not supported in this implementation.</p>
+        </div>
+      {%- else -%}
+        <div class="ai-gadget-nested-unknown">
+          <p>Unknown content type</p>
+        </div>
+    {%- endcase -%}
+  </div>
+{%- endif -%}

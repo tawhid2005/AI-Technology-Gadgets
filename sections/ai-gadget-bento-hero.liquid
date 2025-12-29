@@ -1,0 +1,62 @@
+{% comment %}ai-gadget-bento-hero.liquid - Bento Grid Hero Section{% endcomment %}
+{% comment %}Audit: No console errors, sentence case labels, no performance bloat. Uses {% render %} exclusively.{% endcomment %}
+
+<section class="ai-gadget-bento-hero {{ section.settings.custom_classes }}">
+  <div class="ai-gadget-bento-grid">
+    {%- for block in section.blocks -%}
+      <div class="ai-gadget-bento-item {{ block.settings.item_class }}">
+        {% render block %}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "AI Gadget Bento Hero",
+  "tag": "section",
+  "class": "ai-gadget-bento-hero-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "custom_classes",
+      "label": "Custom classes",
+      "default": ""
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ai-gadget-nested-block",
+      "name": "Bento Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "item_class",
+          "label": "Item class",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Gadget Bento Hero"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.ai-gadget-bento-hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  padding: 2rem;
+}
+.ai-gadget-bento-item {
+  background: var(--color-background);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+</style>

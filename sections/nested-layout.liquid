@@ -1,0 +1,105 @@
+{% comment %}
+  Nested Layout Section for AI Technology Gadgets Theme
+  Supports up to 8 levels of nested blocks for complex tech-spec layouts
+{% endcomment %}
+
+<div class="ai-gadget-nested-layout">
+  {%- for block in section.blocks -%}
+    {%- assign block_depth = 0 -%}
+    {%- render 'nested-block' with block, depth: block_depth -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Nested Layout",
+  "tag": "section",
+  "class": "section-ai-gadget-nested-layout",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Nested Layout"
+    },
+    {
+      "type": "select",
+      "id": "layout_type",
+      "label": "Layout Type",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "flex", "label": "Flexbox" },
+        { "value": "block", "label": "Block" }
+      ],
+      "default": "grid"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nested_block",
+      "name": "Nested Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "block_title",
+          "label": "Block Title",
+          "default": "Nested Block"
+        },
+        {
+          "type": "select",
+          "id": "content_type",
+          "label": "Content Type",
+          "options": [
+            { "value": "text", "label": "Text" },
+            { "value": "image", "label": "Image" },
+            { "value": "button", "label": "Button" },
+            { "value": "icon", "label": "Icon" },
+            { "value": "nested", "label": "Nested Container" }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "textarea",
+          "id": "text_content",
+          "label": "Text Content",
+          "default": "<p>Tech spec content here</p>"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "text",
+          "id": "icon_name",
+          "label": "Icon Name",
+          "default": "star"
+        },
+        {
+          "type": "textarea",
+          "id": "sub_blocks_json",
+          "label": "Sub Blocks JSON (for nested containers)",
+          "default": "[]",
+          "info": "Enter JSON array of sub-blocks for nesting. Supports up to 8 levels."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Nested Layout"
+    }
+  ]
+}
+{% endschema %}

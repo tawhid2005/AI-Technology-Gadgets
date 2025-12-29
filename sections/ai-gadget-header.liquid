@@ -1,0 +1,130 @@
+<!--
+  Dynamic header section with logo, navigation, search, and cart
+  Supports mega menus and mobile responsiveness
+-->
+<header class="ai-gadget-header" role="banner">
+  <div class="ai-gadget-header__container ai-gadget-container">
+    <!-- Logo section -->
+    <div class="ai-gadget-header__logo">
+      <a href="{{ routes.root_url }}" class="ai-gadget-logo-link" aria-label="{{ shop.name }}">
+        {% if settings.logo %}
+          <!-- Use uploaded logo with optimized image -->
+          {{ settings.logo | image_url: width: 300 | image_tag: alt: shop.name, class: 'ai-gadget-logo-image' }}
+        {% else %}
+          <!-- Fallback to shop name if no logo -->
+          <span class="ai-gadget-logo-text">{{ shop.name }}</span>
+        {% endif %}
+      </a>
+    </div>
+
+    <!-- Main navigation -->
+    <nav class="ai-gadget-header__nav" role="navigation" aria-label="Main navigation">
+      <ul class="ai-gadget-nav-list">
+        {% for link in linklists.main-menu.links %}
+          <li class="ai-gadget-nav-item{% if link.active %} ai-gadget-nav-item--active{% endif %}">
+            <a href="{{ link.url }}" class="ai-gadget-nav-link">{{ link.title }}</a>
+            <!-- Mega menu placeholder for sub-links -->
+            {% if link.links %}
+              <div class="ai-gadget-mega-menu">
+                <ul class="ai-gadget-mega-menu__list">
+                  {% for sublink in link.links %}
+                    <li><a href="{{ sublink.url }}">{{ sublink.title }}</a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <!-- Search bar -->
+    <div class="ai-gadget-header__search">
+      <form action="{{ routes.search_url }}" method="get" class="ai-gadget-search-form" role="search">
+        <input
+          type="search"
+          name="q"
+          placeholder="Search AI gadgets..."
+          class="ai-gadget-search-input"
+          aria-label="Search products"
+          data-proxy-url="/apps/ai-proxy"
+          data-provider="OpenAI"
+        >
+        <button type="submit" class="ai-gadget-search-button" aria-label="Submit search">
+          <svg class="ai-gadget-icon ai-gadget-icon-search" aria-hidden="true">
+            <!-- Search icon SVG -->
+            <use xlink:href="#icon-search"></use>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- Cart link -->
+    <div class="ai-gadget-header__cart">
+      <a href="{{ routes.cart_url }}" class="ai-gadget-cart-link" aria-label="Shopping cart">
+        <svg class="ai-gadget-icon ai-gadget-icon-cart" aria-hidden="true">
+          <!-- Cart icon SVG -->
+          <use xlink:href="#icon-cart"></use>
+        </svg>
+        <span class="ai-gadget-cart-count">{{ cart.item_count }}</span>
+      </a>
+    </div>
+
+    <!-- Dark mode toggle -->
+    {% if settings.enable_dark_mode %}
+    <div class="ai-gadget-header__theme-toggle">
+      <button class="ai-gadget-theme-toggle-btn" aria-label="Toggle dark mode">
+        <svg class="ai-gadget-icon ai-gadget-icon-moon" aria-hidden="true">
+          <use xlink:href="#icon-moon"></use>
+        </svg>
+      </button>
+    </div>
+    {% endif %}
+
+    <!-- Mobile menu toggle -->
+    <button class="ai-gadget-header__mobile-toggle" aria-label="Toggle mobile menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "AI Gadget Header",
+  "tag": "header",
+  "class": "section-ai-gadget-header",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky",
+      "label": "Enable sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Show search bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_cart_icon",
+      "label": "Show cart icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_dark_mode",
+      "label": "Enable dark mode toggle",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Gadget Header"
+    }
+  ]
+}
+{% endschema %}

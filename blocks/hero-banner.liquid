@@ -1,0 +1,93 @@
+{# Hero Banner Block with 8-level nesting support #}
+<div class="hero-banner {{ block.settings.class }}"
+     style="{% if block.settings.background_image %}background-image: url('{{ block.settings.background_image | image_url }}');{% endif %}
+            {% if block.settings.background_color %}background-color: {{ block.settings.background_color }};{% endif %}
+            {% if block.settings.padding %}padding: {{ block.settings.padding }};{% endif %}
+            {% if block.settings.text_align %}text-align: {{ block.settings.text_align }};{% endif %}">
+  <div class="hero-banner__content">
+    {% if block.settings.title %}
+      <h1 class="hero-banner__title">{{ block.settings.title }}</h1>
+    {% endif %}
+    {% if block.settings.subtitle %}
+      <p class="hero-banner__subtitle">{{ block.settings.subtitle }}</p>
+    {% endif %}
+    {% if block.settings.description %}
+      <div class="hero-banner__description">{{ block.settings.description }}</div>
+    {% endif %}
+  </div>
+  {% for nested_block in block.blocks %}
+    {% render block nested_block %}
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "div",
+  "class": "hero-banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Custom CSS Class"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "text",
+      "id": "padding",
+      "label": "Padding",
+      "default": "4rem 2rem"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text Align",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "center", "label": "Center"},
+        {"value": "right", "label": "Right"}
+      ],
+      "default": "center"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ai-gadget-button"
+    },
+    {
+      "type": "ai-gadget-media"
+    },
+    {
+      "type": "ai-gadget-icon"
+    },
+    {
+      "type": "ai-gadget-nested-block"
+    }
+  ]
+}
+{% endschema %}

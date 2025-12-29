@@ -1,0 +1,67 @@
+{% comment %}AI Gadget Layout Block - Root container for nested structure{% endcomment %}
+<div class="ai-gadget-layout {{ block.settings.class }}"
+     style="{% if block.settings.padding %}padding: {{ block.settings.padding }};{% endif %}
+            {% if block.settings.margin %}margin: {{ block.settings.margin }};{% endif %}
+            {% if block.settings.background_color %}background-color: {{ block.settings.background_color }};{% endif %}
+            {% if block.settings.border %}border: {{ block.settings.border }};{% endif %}">
+  {% for nested_block in block.blocks %}
+    {% render block nested_block %}
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "AI Gadget Layout",
+  "tag": "div",
+  "class": "ai-gadget-layout",
+  "settings": [
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Custom CSS Class",
+      "info": "Add custom CSS classes for styling"
+    },
+    {
+      "type": "text",
+      "id": "padding",
+      "label": "Padding",
+      "placeholder": "1rem"
+    },
+    {
+      "type": "text",
+      "id": "margin",
+      "label": "Margin",
+      "placeholder": "0"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "text",
+      "id": "border",
+      "label": "Border",
+      "placeholder": "1px solid #000"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ai-gadget-section"
+    },
+    {
+      "type": "ai-gadget-nested-block"
+    }
+  ],
+  "presets": [
+    {
+      "name": "AI Gadget Layout",
+      "blocks": [
+        {
+          "type": "ai-gadget-section"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,95 @@
+{
+  "general": {
+    "search": "Search",
+    "cart": "Cart",
+    "account": "Account",
+    "menu": "Menu",
+    "close": "Close",
+    "open": "Open",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "continue": "Continue",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "view_all": "View All",
+    "learn_more": "Learn More",
+    "buy_now": "Buy Now",
+    "add_to_cart": "Add to Cart",
+    "out_of_stock": "Out of Stock",
+    "in_stock": "In Stock",
+    "quantity": "Quantity",
+    "price": "Price",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "shipping": "Shipping",
+    "discount": "Discount"
+  },
+  "header": {
+    "logo_alt": "AI Technology Gadgets Logo",
+    "search_placeholder": "Search AI gadgets...",
+    "cart_empty": "Your cart is empty",
+    "cart_count": "item(s) in cart",
+    "navigation": "Main navigation",
+    "toggle_menu": "Toggle mobile menu",
+    "toggle_dark_mode": "Toggle dark mode"
+  },
+  "footer": {
+    "newsletter_title": "Stay Updated",
+    "newsletter_description": "Subscribe to get the latest on AI gadgets",
+    "newsletter_placeholder": "Your email",
+    "newsletter_button": "Subscribe",
+    "social_title": "Follow Us",
+    "copyright": "© {{ year }} {{ shop_name }}. All rights reserved.",
+    "privacy_policy": "Privacy Policy",
+    "terms_of_service": "Terms of Service",
+    "accessibility": "Accessibility"
+  },
+  "hero": {
+    "headline": "Welcome to AI Technology Gadgets",
+    "subtext": "Discover the future of technology with our cutting-edge AI gadgets",
+    "primary_cta": "Shop Now",
+    "secondary_cta": "Learn More"
+  },
+  "products": {
+    "featured_title": "Featured Products",
+    "related_title": "Related Products",
+    "no_products": "No products found",
+    "sort_by": "Sort by",
+    "filter_by": "Filter by",
+    "price_range": "Price range",
+    "availability": "Availability",
+    "rating": "Rating"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to main content",
+    "high_contrast": "High contrast mode",
+    "reduced_motion": "Reduced motion",
+    "increase_text": "Increase text size",
+    "decrease_text": "Decrease text size"
+  },
+  "ai_features": {
+    "predictive_search": "AI Predictive Search",
+    "smart_chatbot": "Smart Chatbot",
+    "auto_description": "AI Auto-Description",
+    "personalized_recs": "Personalized Recommendations",
+    "voice_search": "Voice Search",
+    "image_recognition": "Image Recognition"
+  },
+  "errors": {
+    "page_not_found": "Page not found",
+    "server_error": "Server error",
+    "network_error": "Network error",
+    "validation_error": "Please check your input",
+    "cart_error": "Unable to add to cart",
+    "payment_error": "Payment failed"
+  },
+  "success": {
+    "added_to_cart": "Added to cart successfully",
+    "subscribed": "Subscribed successfully",
+    "order_placed": "Order placed successfully",
+    "message_sent": "Message sent successfully"
+  }
+}

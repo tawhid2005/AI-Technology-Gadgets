@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "collections-header": {
+      "type": "collections-header",
+      "settings": {
+        "title": "Our Collections"
+      }
+    },
+    "collections-grid": {
+      "type": "collections-grid",
+      "settings": {
+        "layout": "grid",
+        "items_per_page": 12
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "collections-header",
+    "collections-grid",
+    "newsletter",
+    "footer"
+  ]
+}

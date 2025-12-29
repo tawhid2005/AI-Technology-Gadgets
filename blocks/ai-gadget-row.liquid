@@ -1,0 +1,80 @@
+{% comment %}AI Gadget Row Block - Row container{% endcomment %}
+<div class="ai-gadget-row {{ block.settings.class }}"
+     style="{% if block.settings.padding %}padding: {{ block.settings.padding }};{% endif %}
+            {% if block.settings.margin %}margin: {{ block.settings.margin }};{% endif %}
+            {% if block.settings.background_color %}background-color: {{ block.settings.background_color }};{% endif %}
+            {% if block.settings.border %}border: {{ block.settings.border }};{% endif %}
+            {% if block.settings.justify %}justify-content: {{ block.settings.justify }};{% endif %}
+            {% if block.settings.align %}align-items: {{ block.settings.align }};{% endif %}">
+  {% for nested_block in block.blocks %}
+    {% render block nested_block %}
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "AI Gadget Row",
+  "tag": "div",
+  "class": "ai-gadget-row",
+  "settings": [
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Custom CSS Class"
+    },
+    {
+      "type": "text",
+      "id": "padding",
+      "label": "Padding"
+    },
+    {
+      "type": "text",
+      "id": "margin",
+      "label": "Margin"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "text",
+      "id": "border",
+      "label": "Border"
+    },
+    {
+      "type": "select",
+      "id": "justify",
+      "label": "Justify Content",
+      "options": [
+        {"value": "flex-start", "label": "Start"},
+        {"value": "center", "label": "Center"},
+        {"value": "flex-end", "label": "End"},
+        {"value": "space-between", "label": "Space Between"},
+        {"value": "space-around", "label": "Space Around"}
+      ],
+      "default": "flex-start"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Align Items",
+      "options": [
+        {"value": "stretch", "label": "Stretch"},
+        {"value": "center", "label": "Center"},
+        {"value": "flex-start", "label": "Start"},
+        {"value": "flex-end", "label": "End"}
+      ],
+      "default": "stretch"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ai-gadget-column"
+    },
+    {
+      "type": "ai-gadget-nested-block"
+    }
+  ]
+}
+{% endschema %}

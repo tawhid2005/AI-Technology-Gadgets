@@ -1,0 +1,72 @@
+{
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "title": "Discover the Future of AI Gadgets",
+        "subtitle": "Cutting-edge technology for the modern world",
+        "button_text": "Shop Now",
+        "button_link": "/collections/all",
+        "video_url": "",
+        "background_image": "",
+        "background_color": "#000000",
+        "text_color": "#ffffff"
+      }
+    },
+    "featured-products": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "featured-products",
+        "title": "Featured AI Gadgets",
+        "show_filter": true
+      }
+    },
+    "recommendations": {
+      "type": "ai-recommendations",
+      "settings": {
+        "title": "AI-Powered Recommendations"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "title": "What Our Customers Say"
+      }
+    },
+    "trust-badges": {
+      "type": "trust-badges",
+      "settings": {
+        "badges": [
+          "Secure Payment",
+          "Fast Shipping",
+          "30-Day Returns"
+        ]
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "title": "Stay Updated",
+        "subtitle": "Subscribe for the latest AI gadget news"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "hero",
+    "featured-products",
+    "recommendations",
+    "testimonials",
+    "trust-badges",
+    "newsletter",
+    "footer"
+  ]
+}

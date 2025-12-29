@@ -1,0 +1,65 @@
+<!--
+  Reusable media component for images, videos, or embeds
+  Parameters: media_type, media_src, media_alt, media_caption, media_lazy
+-->
+{% assign media_type = block.settings.media_type | default: 'image' %}
+{% assign media_src = block.settings.media_src | default: '' %}
+{% assign media_alt = block.settings.media_alt | default: '' %}
+{% assign media_caption = block.settings.media_caption | default: '' %}
+{% assign media_lazy = block.settings.media_lazy | default: true %}
+
+<div class="ai-gadget-media ai-gadget-media--{{ media_type }}">
+  {% case media_type %}
+    {% when 'image' %}
+      {% render 'ai-gadget-image' %}
+    {% when 'video' %}
+      {% render 'ai-gadget-video' %}
+    {% when 'embed' %}
+      {% render 'ai-gadget-embed' %}
+  {% endcase %}
+  {% if media_caption %}
+    {% render 'ai-gadget-caption' %}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "AI Gadget Media",
+  "tag": "div",
+  "class": "ai-gadget-media",
+  "settings": [
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media Type",
+      "options": [
+        {"value": "image", "label": "Image"},
+        {"value": "video", "label": "Video"},
+        {"value": "embed", "label": "Embed"}
+      ],
+      "default": "image"
+    },
+    {
+      "type": "image_picker",
+      "id": "media_src",
+      "label": "Media Source"
+    },
+    {
+      "type": "text",
+      "id": "media_alt",
+      "label": "Alt Text"
+    },
+    {
+      "type": "text",
+      "id": "media_caption",
+      "label": "Caption"
+    },
+    {
+      "type": "checkbox",
+      "id": "media_lazy",
+      "label": "Lazy Load",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {}
+    },
+    "product-header": {
+      "type": "product-header",
+      "settings": {}
+    },
+    "product-gallery": {
+      "type": "product-gallery",
+      "settings": {}
+    },
+    "product-info": {
+      "type": "product-info",
+      "settings": {}
+    },
+    "ai-description": {
+      "type": "ai-gadget-ai-app-block",
+      "settings": {}
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "title": "You Might Also Like"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "title": "Customer Reviews"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "product-header",
+    "product-gallery",
+    "product-info",
+    "ai-description",
+    "related-products",
+    "reviews",
+    "newsletter",
+    "footer"
+  ]
+}

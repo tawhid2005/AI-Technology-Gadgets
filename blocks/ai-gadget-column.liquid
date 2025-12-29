@@ -1,0 +1,68 @@
+{% comment %}AI Gadget Column Block - Column container{% endcomment %}
+<div class="ai-gadget-column {{ block.settings.class }}"
+     style="{% if block.settings.width %}flex: 0 0 calc(100% / 12 * {{ block.settings.width }}); max-width: calc(100% / 12 * {{ block.settings.width }});{% endif %}
+            {% if block.settings.padding %}padding: {{ block.settings.padding }};{% endif %}
+            {% if block.settings.margin %}margin: {{ block.settings.margin }};{% endif %}
+            {% if block.settings.background_color %}background-color: {{ block.settings.background_color }};{% endif %}
+            {% if block.settings.border %}border: {{ block.settings.border }};{% endif %}">
+  {% for nested_block in block.blocks %}
+    {% render block nested_block %}
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "AI Gadget Column",
+  "tag": "div",
+  "class": "ai-gadget-column",
+  "settings": [
+    {
+      "type": "text",
+      "id": "class",
+      "label": "Custom CSS Class"
+    },
+    {
+      "type": "text",
+      "id": "padding",
+      "label": "Padding"
+    },
+    {
+      "type": "text",
+      "id": "margin",
+      "label": "Margin"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "text",
+      "id": "border",
+      "label": "Border"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Column Width",
+      "options": [
+        {"value": "1", "label": "1/12"},
+        {"value": "2", "label": "2/12"},
+        {"value": "3", "label": "3/12"},
+        {"value": "4", "label": "4/12"},
+        {"value": "6", "label": "6/12"},
+        {"value": "12", "label": "12/12"}
+      ],
+      "default": "12"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ai-gadget-card"
+    },
+    {
+      "type": "ai-gadget-nested-block"
+    }
+  ]
+}
+{% endschema %}
